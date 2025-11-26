@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .btn {
+      background: #28a745;
+      color: white;
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .btn:hover { background: #218838; }
+  </style>
+</head>
+<body>
+
+  <img id="myImg" src="photo_2025-07-02_18-01-34.jpg" width="200">
+
+<button id="shareBtn" class="btn">Share Image</button>
+<script>
+document.getElementById("shareBtn").addEventListener("click", async () => {
+    const imgSrc = document.getElementById("myImg").src;
+
+    const response = await fetch(imgSrc);
+    const blob = await response.blob();
+    const file = new File([blob], "shared-image.jpg", { type: blob.type });
+
+    const shareData = {
+        files: [file],
+        title: "Image",
+        text: "Check out this image!"
+    };
+
+    if (navigator.canShare && navigator.canShare(shareData)) {
+        await navigator.share(shareData);
+    } else {
+        alert("File sharing not supported on this device.");
+    }
+});
+</script>
+
+
+</body>
+</html>
